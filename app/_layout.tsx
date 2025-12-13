@@ -10,6 +10,9 @@ import {
 
 } from "@expo-google-fonts/montserrat"; 
 
+
+export default function RootLayout() {
+
 const [loaded] = useFonts({ 
 
    Montserrat_400Regular, 
@@ -24,11 +27,10 @@ const [loaded] = useFonts({
 
  } 
 
-export default function RootLayout() {
+
   return <Stack>
     <Stack.Screen name = "index" options={{headerShown : false }}/>
-
-    
+    <Stack.Screen name = "cities" options={{headerShown : false }}/> 
 
   </Stack>
 }
