@@ -1,66 +1,81 @@
-import { StyleSheet, View, Text, Image, ScrollView, TextInput, TouchableOpacity } from "react-native"
+import {
+  StyleSheet,
+  View,
+  Text,
+  Image,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+} from "react-native";
+import { useState, useEffect } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import citiesData from "../data/cities.json";
 import { useRouter } from "expo-router";
-import { useState, useEffect } from "react"; 
+import citiesData from "../data/cities.json";
 
 const Cities = () => {
   const router = useRouter();
   const [search, setSearch] = useState("");
-  const [filteredCities, setFilteredCities] = useState(citiesData); 
-
+  const [filteredCities, setFilteredCities] = useState(citiesData);
 
   useEffect(() => {
-    console.log(search);
-    const newFilteredCities = citiesData.filter((city) => 
-      city.city.toLowerCase().includes(search.toLowerCase())
+    const newFilteredCities = citiesData.filter((city) =>
+      city.city.toLocaleLowerCase().includes(search.toLocaleLowerCase())
     );
+
     setFilteredCities(newFilteredCities);
   }, [search]);
 
-  return (  
-
-    <LinearGradient colors={["#00457D", "#05051F"]} style={style.container}>
+  return (
+    <LinearGradient colors={["#00457d", "#05051f"]} style={style.container}>
       <View style={style.inputContainer}>
         <TextInput
-         placeholder="Digite o nome da cidade" placeholderTextColor={"#fff"}
-         value={search}
-          onChangeText={setSearch} style={style.input}  
-         />
-        <MaterialIcons name="search" size={20} color="#fff" />
+          placeholder="Digite a cidade"
+          placeholderTextColor={"#fff"}
+          style={style.input}
+          value={search}
+          onChangeText={(value) => setSearch(value)}
+        />
+        <MaterialIcons name="search" size={18} color={"#fff"} />
       </View>
 
-      <ScrollView contentContainerStyle={style.scrollList}>
-      {
-        filteredCities.map((city) => (
-          <TouchableOpacity  onPress={() => {
-            router.push(`./${city.city}`);
-          }}     
-           key={city.city} style={style.listItem}>
-            <Image style={style.cityImage}
-              source={require("../assets/images/clouds.png")}
-            />
-            <Text style={style.cityName} >{city.city.replace(", ", " - ")}</Text>
-            <Text style={style.cityName} >{city.temp}º</Text>
-          </TouchableOpacity>
-        ))
-      }
+      <ScrollView>
+        <View style={style.scrollList}>
+          {filteredCities.map((city) => (
+            <TouchableOpacity
+              onPress={() => {
+                router.push(`/${city.city}`);
+              }}
+              key={city.city}
+              style={style.listItem}
+            >
+              <Image
+                style={style.cityImage}
+                source={require("../assets/images/clouds.png")}
+              />
+              <Text style={style.cityName}>
+                {city.city.replace(", ", " - ")}
+              </Text>
+              <Text style={style.cityTemp}>{city.temp}º</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
       </ScrollView>
     </LinearGradient>
-  )
-}
+  );
+};
 
 const style = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 16,
     gap: 16,
-    paddingTop: 80,
+    paddingTop: 40,
   },
   scrollList: {
     gap: 16,
   },
+
   listItem: {
     height: 63,
     width: "100%",
@@ -72,9 +87,9 @@ const style = StyleSheet.create({
     paddingHorizontal: 16,
   },
   cityName: {
-    fontSize: 16,
     color: "#fff",
-    fontFamily: "Montserrat_600SemiBold"
+    fontSize: 16,
+    fontFamily: "Montserrat_500Medium",
   },
   cityTemp: {
     color: "#fff",
@@ -86,20 +101,20 @@ const style = StyleSheet.create({
     height: 24,
   },
   inputContainer: {
-  height: 36,
-  width: "100%",
-  backgroundColor: "rgba(255, 255, 255, 0.15)",
-  borderRadius: 24,
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "space-between",
-  paddingHorizontal: 16,
-  gap: 8,
-}, 
-  input:  {
+    height: 36,
+    width: "100%",
+    backgroundColor: "rgba(255,255,255, 0.15)",
+    borderRadius: 24,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+  },
+  input: {
     color: "#fff",
-    fontSize: 12,
+    fontSize: 16,
     fontFamily: "Montserrat_500Medium",
-},
-})
+  },
+});
+
 export default Cities;
